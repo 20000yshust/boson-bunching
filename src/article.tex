@@ -1,0 +1,324 @@
+\documentclass[aps,pra,reprint,amsmath,amssymb]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Finite-size scaling of anomalous two-port boson bunching with photon labels},
+  pdfauthor={Niles Yang}}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\bb}{\binom}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\title{Finite-size scaling of anomalous two-port boson bunching with photon labels}
+\author{Niles Yang}
+\noaffiliation
+\date{November 27, 2026}
+\begin{abstract}
+Partially distinguishable photons can reach a pair of designated output ports more often than identical photons. We determine the largest enhancement when each of $n$ independently prepared photons has population $\epsilon$ in a private orthogonal mode. The optimal probability ratio to identical, untagged photons is bounded above and below by constant multiples of $[(1-\epsilon)e/2]^n/n$, uniformly on compact intervals of $0\le\epsilon<1$ and with unrestricted shared internal dimension. At the critical weight $1-2/e$ the ratio therefore vanishes as $1/n$. The largest tolerable weight at finite $n$ approaches this threshold from below with a leading deficit $(2/e)(\log n)/n$. We give explicit finite networks with certified enhancements at $21\%$ and $25\%$ private weight and bound their absolute event probabilities. When the reference measurement aligns the shared polarizations and retains the same tags, the optimal ratio to that reference has root limit $e/2$ for every fixed $\epsilon<1$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Prepare one photon in each of $n$ different inputs of a lossless interferometer. Monitor a pair of its output ports and count a success if all $n$ photons emerge there, summed over all occupations of the pair. In this measurement, changing the internal states away from a single common polarization can increase the success probability. Seron, Novo, and Cerf established a seven-photon example and a family whose enhancement grows at least linearly~\cite{seron}. The joint description of projected spatial modes and internal states explains how this effect is compatible with bosonic interference~\cite{pioge}. The choice of comparison experiment matters when bunching is used as a test of indistinguishability~\cite{geller}.
+
+For prepared internal states without additional tags, we independently derived the two-port root limit $e/2$ at fixed shared dimension $d\ge2$. The earlier public preprint of Ref.~\cite{fixedrank}, dated 26 November 2026, already states this value in Corollary 6.1 and gives its higher-rank generalization. Section~\ref{sec:clean} retains our direct two-port proof, including a deterministic optical construction. The root limit leaves undetermined the factor multiplying $(e/2)^n$. That factor decides a physical question when a source emits some amplitude into modes that identify the individual inputs. At the labeling strength that cancels the exponential gain, does the best network still outperform identical photons?
+
+We find that at this critical weight the largest probability ratio is of order $1/n$. The result applies after optimizing over the interferometer and all independent pure shared internal states. It also quantifies the displacement of the finite-photon threshold. We analyze a second measurement in which the same tags are present in the reference. The two protocols already give different outcomes in a ten-photon network.
+
+\section{Bunching probabilities and thresholds}\label{sec:setup}
+Let $\psi_i$ be a unit vector in a shared internal space. A pure internal state with an additional tag has the form
+\begin{equation}
+ \phi_i=\sqrt{a}\,\psi_i\oplus\sqrt{\epsilon}\, f_i,\qquad
+ a=1-\epsilon .
+ \label{eq:model}
+\end{equation}
+The unit vectors $f_i$ occupy an internal sector orthogonal to the shared space. Initially $\ip{f_i}{f_j}=\delta_{ij}$, so detection in a private mode identifies the input. When all $\psi_i$ coincide this specializes to the orthogonal bad bits model~\cite{sparrow,annoni}. The network acts only on the spatial modes. The monitored event does not resolve internal states.
+
+Denote by $P_\epsilon$ the event probability in Eq.~\eqref{eq:model}, by $P_0$ its value with the prepared $\psi_i$ alone, and by $P_{\id}$ its value when every photon has the same untagged internal state. All refer to the same spatial network. Project the $i$th occupied input column onto the monitored rows and write the result as $\ell_i v_i$, $\|v_i\|=1$. We consider $P_{\id}>0$. Let $A_{ij}=\ip{v_i}{v_j}$ and $S_{ij}=\ip{\psi_i}{\psi_j}$, and put $G=A\circ S$, with $\circ$ the entrywise product. The norm squared of the product of projected creation operators is a Gram permanent by the bosonic commutation relations. The common factor $\prod_i\ell_i^2$ cancels, giving~\cite{seron,pioge}
+\begin{equation}
+ \frac{P_\epsilon}{P_{\id}}=\frac{\per(aG+\epsilon I)}{\per A},
+ \qquad \frac{P_0}{P_{\id}}=\frac{\per G}{\per A}.
+ \label{eq:observable}
+\end{equation}
+Every choice of spatial unit vectors in $\C^2$ is realizable. If $V$ has these columns, stack $cV$ above $(I-c^2V^\dagger V)^{1/2}$ for sufficiently small $c>0$, then complete the columns to a unitary. Unoccupied auxiliary inputs are allowed.
+
+Write $\calR_n(\epsilon)=\sup P_\epsilon/P_{\id}$ and $g=e/2$. The supremum includes every shared internal dimension, which can grow with $n$. It is a maximum on the compact sets of normalized Gram matrices, since $\per A\ge1$~\cite{lieb}.
+
+\textit{Finite-size theorem.} For any $0\le\epsilon_*<1$ there exist constants $c>0$ and $C_{\epsilon_*}<\infty$, independent of $n$, the network, and the shared dimension, such that for $0\le\epsilon\le\epsilon_*$,
+\begin{equation}
+ c\,\frac{(ag)^n}{n+1}\ \le\ \calR_n(\epsilon)\
+ \le\ C_{\epsilon_*}\,\frac{(ag)^n}{n+1}.
+ \label{eq:main}
+\end{equation}
+Two shared polarization levels suffice for the lower bound. For any fixed $\epsilon<1$ this gives
+\[
+ \log\calR_n(\epsilon)=n\log[(1-\epsilon)e/2]-\log n+O_\epsilon(1).
+\]
+In particular, at $\epsilon_c=1-2/e=0.264241\ldots$ the optimal ratio tends to zero at order $1/n$. For fully private labels, $\epsilon=1$, the numerator in Eq.~\eqref{eq:observable} is one. The separate endpoint estimate in Sec.~\ref{sec:finiteproof} gives a zero root limit there.
+
+For sufficiently large $n$ define $\epsilon_n=\sup\{\epsilon:\calR_n(\epsilon)>1\}$. Then
+\begin{equation}
+ \epsilon_n=1-\frac2e-\frac2e\,\frac{\log n}{n}
+                +O(1/n).
+ \label{eq:shift}
+\end{equation}
+Indeed $\per(aG+\epsilon I)$ is the mean of $\per G[J]$ over independent Bernoulli retention of each index with probability $a$. Adding one index cannot decrease a principal permanent by Lieb's block inequality and unit diagonal~\cite{lieb}. Coupling the subsets gives monotonicity. The optimized function is continuous by compactness. Equation~\eqref{eq:main} places its crossing within a compact interval inside $[0,1)$ for all sufficiently large $n$. Taking logarithms at $\calR_n(\epsilon_n)=1$ gives $n\log[g(1-\epsilon_n)]=\log n+O(1)$ and hence Eq.~\eqref{eq:shift}. More generally, if $\epsilon=\epsilon_c-\beta\log n/n$ with fixed real $\beta$, the ratio is of order $n^{g\beta-1}$.
+
+\section{Independent derivation of the untagged rate}\label{sec:clean}
+For unit vectors $x_i\in\C^D$ with Gram matrix $C$, write $q(x)=\max_{\|u\|=1}\prod_i|\ip{u}{x_i}|^2$. The symmetric projection of $\bigotimes_i x_i$ has squared norm $\per C/n!$. Its overlap with $u^{\otimes n}$, and the Haar resolution of that projection on $\operatorname{Sym}^n(\C^D)$ of dimension $d_{n,D}=\binom{n+D-1}{D-1}$, give
+\begin{align}
+ \frac{\per C}{n!}
+  &=d_{n,D}\int\prod_i|\ip{u}{x_i}|^2\dd\mu(u),\notag\\
+ q(x)&\le\frac{\per C}{n!}\le d_{n,D}\,q(x).
+ \label{eq:haar}
+\end{align}
+Here $\mu$ is Haar probability measure. The resolution follows by unitary invariance on the symmetric space, with the coefficient fixed by the trace.
+
+Define $q=q(v)$ and $M=\max_{X\succeq0,\tr X=1}\prod_i v_i^\dagger Xv_i$. For any joint unit mode $z\in\C^2\otimes\C^d$ with spatial marginal $X$, the squared overlap with $v_i\otimes\psi_i$ is at most $v_i^\dagger Xv_i$. Thus $P_0/P_{\id}\le\binom{n+2d-1}{2d-1}M/q$. For an optimizing $X$, put $b_i=v_i^\dagger Xv_i>0$ and draw a Haar qubit $u$. In the unit direction $X^{1/2}u/\|X^{1/2}u\|$, the mean logarithm of the $i$th squared overlap is
+\begin{equation}
+ \log b_i-1-\E\log(u^\dagger Xu).
+ \label{eq:round}
+\end{equation}
+A Haar qubit's squared overlap with a fixed unit direction is uniform on $[0,1]$, whose mean logarithm is $-1$. Jensen's inequality gives $\E\log(u^\dagger Xu)\le-\log2$. Summing Eq.~\eqref{eq:round} yields $M/q\le g^n$, the qubit case of the product relaxation~\cite{yuan,yuan2}. The binomial factor has $n$th root tending to one at fixed $d$.
+
+For an explicit lower family choose $h=\lfloor\sqrt n\rfloor$ and the $h^2$ spatial spinors $(\sqrt{s},e^{i\theta}\sqrt{1-s})^\mathsf T$ with $s=(k+1/2)/h$ and $\theta=2\pi l/h$ ($0\le k,l<h$). Fill the remaining $O(\sqrt n)$ positions with arbitrary unit spinors. Their directions approach Haar measure. The average over $u$ gives $\log q/n\ge-1$. For any sequence of maximizing directions, pass to a convergent subsequence and truncate $\log|\ip{u}{v}|^2$ from below at $-K$. The resulting kernel is jointly continuous even at zero overlap. Weak convergence bounds the upper limit by $\int_0^1\max\{\log t,-K\}\dd t=-1+e^{-K}$. Letting $K$ increase gives $(\per A/n!)^{1/n}\to e^{-1}$ by Eq.~\eqref{eq:haar}. With $\psi_i=\overline v_i$, each joint vector has squared overlap $1/2$ with $(|00\rangle+|11\rangle)/\sqrt2$. Hence $\per G/n!\ge2^{-n}$. Combining the two bounds gives the independently derived two-port limit for every fixed $d\ge2$,
+\begin{equation}
+ \lim_{n\to\infty}\left(\sup_{A,\,\operatorname{rank} S\le d}
+       \frac{P_0}{P_{\id}}\right)^{1/n}=\frac e2 .
+ \label{eq:cleanlimit}
+\end{equation}
+
+\section{Why one inverse power of photon number appears}\label{sec:finiteproof}
+For $a>0$, $\calR_n(\epsilon)=a^nF_n(\epsilon/a)$ with
+\begin{equation}
+ F_n(t)=\sup_{A,S}\frac{\per(G+tI)}{\per A}.
+\end{equation}
+The numerator has nonnegative coefficients in $t$ by its expansion in principal permanents. It suffices to bound $F_n(0)$ from below and $F_n(T)$ from above for any fixed $T\ge0$.
+
+\subsection{A finite lower bound at every photon number}
+The spherical mean of each $\log|\ip{u}{v_i}|^2$ is $-1$. Applying Jensen to the integral in Eq.~\eqref{eq:haar} gives $\per A/n!\ge(n+1)e^{-n}$. There exist configurations within a constant factor of this bound. Draw a Haar unit vector $w$ in the $(n+1)$-dimensional space $\operatorname{Sym}^n(\C^2)$. For each fixed $u$, the mean logarithm of $|\ip{w}{u^{\otimes n}}|^2$ is $-H_n$, where $H_n=\sum_{l=1}^n1/l$. This follows from the $\operatorname{Beta}(1,n)$ law. The nonpositive logarithm is integrable under the joint measure, so for some $w$ its average over $u$ is at least $-H_n$.
+
+Every homogeneous binary form factors over $\C$. Thus $\ip{w}{u^{\otimes n}}=c_w\prod_i\ip{v_i}{u}$ with normalized linear factors, including factors at infinity in affine coordinates. This is the symmetric-spin representation by qubit directions~\cite{majorana}. Its spherical mean logarithm gives $\log|c_w|^2-n\ge-H_n$. The symmetric tensor representing the product has norm squared $\per A/n!=|c_w|^{-2}$. Consequently
+\begin{equation}
+ (n+1)e^{-n}\le\min_A\frac{\per A}{n!}\le e^{-n+H_n}.
+ \label{eq:binary}
+\end{equation}
+Products over spherical directions and their logarithmic potentials also occur in polynomial conditioning~\cite{beltran}. Here the common joint Bell mode supplies a numerator at least $n!2^{-n}$ for these same directions. Hence $F_n(0)\ge g^n e^{-H_n}$, which proves the lower side of Eq.~\eqref{eq:main}. At $\epsilon=1$, Eq.~\eqref{eq:binary} bounds $\calR_n(1)$ between $e^{n-H_n}/n!$ and $e^n/[(n+1)n!]$.
+
+\subsection{A moment bound independent of shared dimension}\label{sec:moment}
+For an optimizing $X$ of Sec.~\ref{sec:clean}, the directional derivative of $\sum_i\log(v_i^\dagger Xv_i)$ toward any density matrix gives
+\begin{equation}
+ D=\frac1n\sum_i \frac{|v_i\rangle\langle v_i|}{b_i}\preceq I_2 .
+ \label{eq:kkt}
+\end{equation}
+Indeed $\tr(DY)\le\tr(DX)=1$ for every state $Y$. Set $y_i=(v_i\otimes\psi_i)/\sqrt{b_i}$ and $B=n^{-1}\sum_i|y_i\rangle\langle y_i|$. The unit norm of each $\psi_i$ gives
+\begin{equation}
+ B\preceq D\otimes I\preceq I,\qquad
+ \tr B=\frac1n\sum_i b_i^{-1}=\tr D\le2 .
+ \label{eq:B}
+\end{equation}
+Write $h_j(B)$ for the complete homogeneous symmetric polynomial of degree $j$ in its eigenvalues, with $h_0=1$. We claim
+\begin{equation}
+ \frac{\per(G+tI)}{n!M}
+    \le\sum_{k=0}^n\frac{(2t)^k}{k!}\,h_{n-k}(B).
+ \label{eq:moment}
+\end{equation}
+Let $Z$ be a standard complex Gaussian on the span of all $y_i$. Wick's rule expresses a Gram permanent as the mean product of squared Gaussian amplitudes. Adding $tI$ is equivalent to adding an independent complex Gaussian of variance $t$ to each amplitude. Conditional on $Z$, integrating these independent variables gives
+\begin{align}
+ \frac{\per(G+tI)}{M}
+ &=\E\prod_{i=1}^n\left(|\ip{Z}{y_i}|^2+t/b_i\right)\notag\\
+ &\le \E\bigl(Z^\dagger BZ+t\,\tr B\bigr)^n .
+\end{align}
+The inequality is the arithmetic-geometric mean for each realization of $Z$. In an eigenbasis of $B$, the variables $|Z_l|^2$ are independent unit exponentials. Expanding the $j$th moment therefore gives $\E(Z^\dagger BZ)^j=j!h_j(B)$. Using $\tr B\le2$ and the binomial theorem gives Eq.~\eqref{eq:moment}.
+
+Let $\mu_1\ge\mu_2\ge\cdots$ be the eigenvalues of $B$, appending zeros when needed. Equation~\eqref{eq:B} implies $h_j(B)\le j+1$. Indeed the logarithm of $\sum_{j\ge0}h_j(B)z^j$ is $\sum_{l\ge1}\tr(B^l)z^l/l$, coefficientwise at most $-2\log(1-z)$. Exponentiating the series preserves this coefficient bound. If $\mu_2\le1-\delta$, the stronger bound
+\begin{equation}
+ h_j(B)\le\prod_{l\ge2}(1-\mu_l)^{-1}\le e^{2/\delta}
+ \label{eq:gap}
+\end{equation}
+holds at every order, since $\mu_1\le1$ and $\sum_l\mu_l\le2$. The first bound already gives $\per(G+tI)/(n!M)\le(n+1)e^{2t}$. The second removes the factor $n+1$ from this numerator estimate.
+
+\subsection{Upper bound at the optimal scale}
+We give the argument for a fixed $T\ge0$. If the upper bound were false, a sequence of choices with $n\to\infty$ would make $(n+1)\per(G+TI)/(g^n\per A)$ unbounded, and we may choose it to tend to infinity. Equations~\eqref{eq:moment} and \eqref{eq:round} and $\per A\ge n!q$ force $(M/q)^{1/n}\to g$ and $(\per(G+TI)/\per A)^{1/n}\to g$. The loss in the rounding step is
+\[
+ -\log2-\E\log(u^\dagger Xu)\ge0.
+\]
+It must tend to zero. It is lower semicontinuous by Fatou's lemma and vanishes only at $I/2$ by strict Jensen. Consequently $X\to I/2$, and $\log M/n\to-\log 2$, $\log q/n\to-1$.
+
+For full-rank $X$, change variables in the Haar integral in Eq.~\eqref{eq:haar} to $X^{1/2}u/\sqrt{s}$, $s=u^\dagger Xu$. Integrating the radial coordinate of a complex Gaussian with covariance $X$ gives the projective Jacobian $\det(X)/s^2$. Applying Jensen after this change gives
+\begin{align}
+ \frac{\per A}{n!}
+ &\ge (n+1)M\det(X)\exp[-n-(n+2)\E\log s]\notag\\
+ &\ge (n+1)\,4\det(X)\,g^{-n}M .
+ \label{eq:jacobian}
+\end{align}
+Along the sequence under consideration $4\det X\to1$. If $\mu_2$ stays below one by a positive amount on a subsequence, Eqs.~\eqref{eq:gap} and \eqref{eq:moment} bound the normalized ratio there by a constant, a contradiction. Therefore $\mu_2\to1$.
+
+This remaining possibility forces the shared states to concentrate in one internal direction, up to phases and a vanishing mean error. Appendix~\ref{app:plane} proves this implication, including growing internal dimensions. Such inputs obey $\limsup(\per(G+TI)/\per A)^{1/n}\le1$, again contradicting the required limit $g>1$. This proves the upper bound in Eq.~\eqref{eq:main}.
+
+\section{Finite networks and the measured reference}\label{sec:witness}
+\subsection{A certificate from three occupation sectors}
+Take $\psi_i=\overline v_i$ and let $r_i\in\mathbb R^3$ be the unit Bloch vector of $v_i$. In the orthonormal vectorized Pauli basis $(I,\sigma_x,\sigma_y,\sigma_z)/\sqrt2$ the joint vector has coordinates $(1,r_i)/\sqrt2$. For a subset $J$ of size $j$ the corresponding creation polynomial is $2^{-j/2}\prod_{i\in J}(s+r_i\cdot x)$, with $s$ the Bell-mode variable and $x$ three orthogonal variables. Distinct monomials are orthogonal, with norm squared equal to the product of the occupation factorials.
+
+Retain terms containing zero, one, or two $x$ excitations. Put $u=\sum_{i\in J}r_i$ and $C=(uu^\mathsf T-\sum_{i\in J}r_ir_i^\mathsf T)/2$. The three coefficients are $1,u\cdot x,x^\mathsf T Cx$ after the respective powers of $s$ are removed. The quadratic coefficient has norm squared $2\tr(C^2)\ge2(\tr C)^2/3$. For $j\ge2$ this yields
+\begin{align}
+ \frac{\per G[J]}{j!2^{-j}}
+ &\ge 1+\frac{\|u\|^2}{j}
+     +\frac{(\|u\|^2-j)^2}{6j(j-1)}
+ \ge c_j,\notag\\
+ c_j&=1+\frac{j}{6(j-1)},\qquad c_0=1,\quad c_1=2 .
+ \label{eq:sector}
+\end{align}
+The middle expression increases for $\|u\|^2\ge0$. Including private labels and summing over the deleted positions gives the finite certificate
+\begin{equation}
+ \frac{P_\epsilon}{P_{\id}}\ge W_n(\epsilon;A)
+ =\frac{n!2^{-n}}{\per A}\,a^n
+     \sum_{k=0}^n\frac{(2\epsilon/a)^k}{k!}\,c_{n-k}.
+ \label{eq:certificate}
+\end{equation}
+Using $g^n e^{-H_n}$ for $n!2^{-n}/\per A$ in Eq.~\eqref{eq:certificate} gives an existence bound for every $n$ by Eq.~\eqref{eq:binary}. Figure~\ref{fig:finite}(b) displays private weights certified by this bound and by four explicit networks.
+
+\begin{figure*}[t]
+ \centering\includegraphics[width=.92\textwidth]{finite-size.pdf}
+ \caption{(a) Ten-photon probability ratios from the exact permanent polynomials. In the equally tagged reference all shared polarizations coincide and every photon receives the same private weight as in the signal. Points mark $\epsilon=1/4$. (b) The curve gives the weights where the binary-form existence bound following Eq.~\eqref{eq:certificate} reaches one. Enhancement is guaranteed below the curve. Diamonds certify strict enhancement in specified interferometers against the identical untagged reference. The dashed line is the large-$n$ threshold.}
+ \label{fig:finite}
+\end{figure*}
+
+\subsection{Explicit examples and absolute probabilities}
+Start with $p$ copies of each pole and rings of even populations $q_r$, indexed from $r=0$. On each ring use the spinors of Sec.~\ref{sec:clean} with azimuths $2\pi l/q_r+\delta_r$. Take $\delta_r=\pi/q_r$ for even $r$ and zero for odd $r$. With $n=2p+\sum_r q_r$ the latitudes are
+\begin{equation}
+ b_r^{\rm lat}=\frac{p+\sum_{l<r}q_l+q_r/2}{n},\qquad
+ s_r=b_r^{\rm lat}+\frac{\kappa}{n}(2b_r^{\rm lat}-1).
+\end{equation}
+The populations in Appendix~\ref{app:data} are reflection symmetric, hence $\sum_i v_i v_i^\dagger=n I/2$. The monitored spatial columns can be taken as $\sqrt{2/n}\,v_i$, giving $P_{\id}=(2/n)^n\per A$. Multiplying one ring's spatial creation factors leaves just $s_r^{q_r/2}x^{q_r}+(-1)^r(1-s_r)^{q_r/2}y^{q_r}$. The Fock norm of the product of these binomials times $x^py^p$ gives the denominator with rational arithmetic. Table~\ref{tab:w} bounds the ratios on both sides using Eqs.~\eqref{eq:certificate} and \eqref{eq:moment}. For example, at 256 photons the absolute signal probability lies between $6.25\times10^{-142}$ and $1.81\times10^{-141}$ per preparation. The table gives constructive upper bounds on the photon number needed for each violation.
+
+\begin{table}[b]
+ \caption{Finite enhancements over the identical untagged reference. Endpoints of the certified ratio intervals are rounded outwards. The last column gives the reference event probability to three significant figures.}
+ \label{tab:w}
+ \begin{ruledtabular}
+ \begin{tabular}{rccc}
+ $n$ & $\epsilon$ & $P_\epsilon/P_{\id}$ & $P_{\id}$\\
+ \hline
+ 40&0.201&$(1.05878,3.052)$&$1.56\times10^{-20}$\\
+ 48&0.210&$(1.02525,2.957)$&$5.87\times10^{-25}$\\
+ 64&0.220&$(1.10516,3.190)$&$7.44\times10^{-34}$\\
+ 256&0.250&$(1.00244,2.899)$&$6.24\times10^{-142}$\\
+ \end{tabular}
+ \end{ruledtabular}
+\end{table}
+
+There is a useful simpler design for comparison. Extend the equatorial construction of Ref.~\cite{seron} to $q\ge2$ equidistant equatorial directions and $p$ copies of each pole, with $n=q+2p$. Its spatial polynomial has just two monomials and $\per A=2^{1-q}(q+p)!\,p!$. For matched polarizations the squared overlaps of a unit joint mode with the $n$ inputs sum to at most $n/2$, by the partial-trace argument of Sec.~\ref{sec:clean} and frame balance. Equation~\eqref{eq:haar} and the arithmetic-geometric mean bound $\per G/(n!2^{-n})$ between $1$ and $\binom{n+3}{3}$. Consequently the clean ratio has the same root limit as $\binom np/(2\cdot4^p)$. Stirling's formula gives the largest family base $5/4$ at $p/n\to1/5$. The single-network estimate in Sec.~\ref{sec:extension} then gives the family threshold $1/5$.
+
+\subsection{An equally tagged reference}\label{sec:ref}
+Suppose a polarization-independent source of tags stays present when the shared polarizations are aligned for the reference measurement. Then $P_{\mathrm{ref},\epsilon}$ has normalized permanent $\per(aA+\epsilon I)$ and the measured ratio is $\per(G+tI)/\per(A+tI)$, $t=\epsilon/a$. For the supremum of this ratio, Eqs.~\eqref{eq:main} and \eqref{eq:load} below give the sandwich
+\begin{equation}
+ e^{-2\sqrt{ent}}F_n(0)
+ \le \sup\frac{P_\epsilon}{P_{\mathrm{ref},\epsilon}}\le F_n(t).
+ \label{eq:reference}
+\end{equation}
+The lower inequality uses $\per(G+tI)\ge\per G$ and Eq.~\eqref{eq:load} on $A$. The upper inequality uses $\per(A+tI)\ge\per A$. Thus the root limit is $e/2$ for every fixed $\epsilon<1$. At $\epsilon=1$ the ratio is exactly one.
+
+The equatorial design with $q=6$, $p=2$ gives $P_0/P_{\id}=15311/8960$ and $P_{\id}=0.000258048$. At $5\%$ private weight it gives $P_{0.05}/P_{\id}=1.1489355\ldots$. At $25\%$ we find $P_{0.25}\simeq5.1871656\times10^{-5}$ and $P_{\mathrm{ref},0.25}\simeq4.6444388\times10^{-5}$. The two reference protocols therefore give
+\begin{align}
+ \frac{P_{0.25}}{P_{\id}}&=0.2010155\ldots,\notag\\
+ \frac{P_{0.25}}{P_{\mathrm{ref},0.25}}&=\frac{135978433279}{121751175616}.
+ \label{eq:ten}
+\end{align}
+The last fraction is approximately $1.1168552$. All probabilities are per preparation in the lossless model. In Table~\ref{tab:w} the identical-photon events are rare even with perfect sources and detectors. If success requires detecting all $n$ photons, a common independent efficiency $\eta$ multiplies these probabilities by $\eta^n$ in the absence of dark counts.
+
+\section{Overlapping labels and single-network attenuation}\label{sec:extension}
+For label Gram matrix $T_f=(\ip{f_i}{f_j})$ write $\tau=\|T_f\|$. Since $A$ has unit diagonal, positivity of the Schur product gives $0\preceq A\circ T_f\preceq\tau I$. The tagged joint Gram is $aG+\epsilon(A\circ T_f)$. The permanent is increasing in positive semidefinite order because $\per M$ is the expectation of $M^{\otimes n}$ in the normalized symmetric tensor of $n$ distinct basis vectors and tensor powers preserve the order for positive matrices. Thus for the optimal ratio with prescribed tags,
+\begin{equation}
+ a^n F_n(0)\le \calR_n(\epsilon;T_f)\le a^n F_n(t\tau).
+ \label{eq:overlap}
+\end{equation}
+The entire $1/n$ law holds uniformly for bounded $\tau$ and $\epsilon\le\epsilon_*<1$. For example, transform-limited Gaussian pulses in the orthogonal tag channel with intensity variance $\sigma^2$ and consecutive centers separated by $\Delta>0$ have overlap magnitudes $\exp[-(i-j)^2\Delta^2/(8\sigma^2)]$. At fixed $\Delta/\sigma>0$ the absolute row sums, and hence $\tau$, are bounded. For $\tau=o(n)$ the coarser estimate following Eq.~\eqref{eq:moment} still gives the same exponential base. Here $\tau/n$ is the greatest occupation of a mode in the mean tag state $n^{-1}\sum_i |f_i\rangle\langle f_i|$. At $\epsilon=1$, $\per(A\circ T_f)\le\tau^n$ and Eq.~\eqref{eq:binary} gives zero root limit for $\tau=o(n)$. If the tag modes are an isometric copy of the prepared states, $T_f=S$ and the probability equals $P_0$ at every weight.
+
+The effect of unequal weights can also be controlled on a single network. Write $a_i=1-\epsilon_i>0$, $\lambda_i=\epsilon_i/a_i$, and $D=\operatorname{rank}G$. Factoring $\diag(\sqrt{a_i})$ from both sides and using the previous order comparison gives
+\begin{equation}
+ 1\le\frac{P_{\boldsymbol\epsilon}}{P_0\prod_i a_i}
+ \le \exp\!\left(2\sqrt{\tau e^{H_{D-1}}\sum_i\lambda_i}\right).
+ \label{eq:transfer}
+\end{equation}
+Appendix~\ref{app:load} proves the bound. For bounded joint rank and private tags, a fixed uniform weight thus changes the root rate of each network by the factor $1-\epsilon$. For unequal weights the factor is the geometric mean of the $a_i$ whenever the quantity under the square root is $o(n^2)$. With fixed $m$ monitored ports and fixed shared dimension $d$, Eq.~\eqref{eq:transfer} transfers the clean root of Ref.~\cite{fixedrank} to $(1-\epsilon)e^{H_{r-1}}/r$, $r=\min(m,d)$.
+
+In two ports the full optimized scaling survives unequal source quality. After the same diagonal congruence the Gram lies between $G$ and $G+\tau(\max_i\lambda_i)I$. Taking suprema and applying Eq.~\eqref{eq:main} in its $F_n$ form yields
+\begin{equation}
+ \sup\frac{P_{\boldsymbol\epsilon}}{P_{\id}}
+ =\Theta\!\left(\frac{g^n}{n+1}\prod_i(1-\epsilon_i)\right)
+ \label{eq:nonuniform}
+\end{equation}
+uniformly for $\max_i\epsilon_i\le\epsilon_*<1$ and bounded $\tau$. Its constants are independent of the shared dimension.
+
+For strictly private tags, independent mixed inputs give the same maximum even at finite $n$. Allow each input density matrix on the shared space plus its own tag $f_i$ to have tag population $\epsilon_i$. The interferometer and the measurement both conserve the occupation of every $f_i$. Only input $i$ can populate $f_i$, so dephasing between its shared sector and its tag leaves the probability unchanged. The resulting state is $a_i\rho_i\oplus\epsilon_i|f_i\rangle\langle f_i|$ for some shared density matrix $\rho_i$. Decomposing each $\rho_i$ into pure states expresses the event probability as an average of probabilities in the pure model of Eq.~\eqref{eq:model}, with the same weights. Each term is attainable by that model and the reference probability depends only on the network. This proves equality of the two optimizations.
+
+\section{Discussion}
+At $\epsilon_c$ the untagged exponential gain is exactly canceled by the survival weight of the shared modes. Nearly optimal spatial configurations carry a factor $n+1$ in the identical-photon permanent. A configuration that competes at the optimal exponential scale has only one potentially saturated joint covariance eigenvalue, so its tagged numerator cannot acquire a compensating factor $n+1$. Binary-form factorization supplies configurations that attain this penalty within constants. This mechanism accounts for both the inverse-linear decay at criticality and the logarithmic shift of the tolerable label weight. The existence and value of a limiting multiplicative constant in Eq.~\eqref{eq:main} and the smallest photon numbers admitting a given untagged-reference violation remain open.
+
+\begin{acknowledgments}
+I used OpenAI Codex to help me develop the mathematical arguments, write the code for the exact-arithmetic checks, and draft and revise this manuscript.
+\end{acknowledgments}
+\textit{Data availability.} The accompanying verification archive contains the exact-arithmetic checks for Table~\ref{tab:w} and Eq.~\eqref{eq:ten} and the script that generates Fig.~\ref{fig:finite}.
+
+\appendix
+\section{Diagonal loading of a Gram permanent}\label{app:load}
+For a normalized Gram matrix $C$ in $\C^D$ and $K\subset[n]$ of size $k$, Lieb's inequality~\cite{lieb} gives $\per C\ge\per C[K]\per C[K^c]$. The symmetric projection bound in Eq.~\eqref{eq:haar} and Haar averaging of the log overlap imply $\per C[K]\ge k!e^{-kH_{D-1}}$. For $D\ge2$, $|\ip{u}{x}|^2\sim\operatorname{Beta}(1,D-1)$ for fixed unit $x$, with mean logarithm $-H_{D-1}$, and the maximum of the sum of logs is at least the mean. The case $D=1$ has $H_0=0$. Taking an empty permanent as one, expansion of $\per(C+\diag(d_i))$ over the positions occupied by the added diagonal gives
+\begin{align}
+ 1\le\frac{\per(C+\diag(d_i))}{\per C}
+ &\le \sum_{k\ge0}\frac{(e^{H_{D-1}}\sum_i d_i)^k}{(k!)^2}\notag\\
+ &\le \exp\!\left(2\sqrt{e^{H_{D-1}}\sum_i d_i}\right)
+ \label{eq:load}
+\end{align}
+for $d_i\ge0$. The products of $k$ distinct $d_i$ sum to at most $(\sum_i d_i)^k/k!$. The square of the exponential series at $\sqrt{x}$ contains $\sum_k x^k/(k!)^2$. Taking $d_i=\tau\lambda_i$ after the diagonal congruence proves Eq.~\eqref{eq:transfer}.
+
+\section{Exclusion of two saturated joint modes}\label{app:plane}
+We detail the compactness step in the upper bound. Along the candidate sequence, $\log q/n\to-1$, $X\to I/2$, and the proposed two saturated eigenvalues have $\mu_1,\mu_2\to1$.
+
+\textit{Spatial directions.} No weak limit of the spatial empirical measures can be supported on at most two projective directions. For any such pair choose a qubit $u_0$ with both squared overlaps $1/2$, by taking a Bloch vector perpendicular to both Bloch vectors. On a fixed small cap $E$ about $u_0$ both squared overlaps exceed $1/e$. The function $v\mapsto \mu(E)^{-1}\int_E\log|\ip{u}{v}|^2\dd\mu(u)$ is continuous and bounded. Replacing the logarithm by its truncation at $-K$ has uniform error at most $e^{-K}/\mu(E)$ by the uniform law of the squared overlap on the full sphere. If the limit were supported on the pair, the cap average of the empirical log product divided by $n$ would tend to a number strictly above $-1$. This contradicts its upper bound $\log q/n$.
+
+\textit{Limiting two-plane.} Let $W_n$ be the span of the top two eigenvectors of $B$. The mean squared distance of $v_i\otimes\psi_i$ from $W_n$ tends to zero because weighting each squared distance by $b_i^{-1}\ge1$ gives the mean $\sum_{l>2}\mu_l=o(1)$. Each of the two eigenvectors has Schmidt rank at most two. After applying a common internal isometry for each $n$, the internal supports of $W_n$ therefore lie in a fixed $\C^4$, padding with unused modes when necessary. The mean squared norm lost by projecting the $\psi_i$ into this $\C^4$ is $o(1)$. Normalizing the projected vectors changes them by $o(1)$ in mean squared distance from the originals (assign any unit vector to a zero projection).
+
+On a subsequence the two-planes converge in $\C^2\otimes\C^4$ to a plane $W$, and the empirical measures of the projected, normalized product directions converge on the compact product of projective spaces. The expectation of the squared distance to $W$ in the limit is zero. Hence the product directions in the support lie in $W$ and their first factors include at least three distinct directions. If two product vectors $v\otimes f$ and $v'\otimes f'$ have linearly independent first and second factors, a linear combination with both coefficients nonzero has matrix rank two. Their span contains only two product directions. Thus $W=\C^2\otimes\eta$ for some unit internal vector $\eta$. Returning to the original internal states gives $n^{-1}\sum_i(1-|\ip{\eta}{\psi_i}|^2)\to0$ along this subsequence.
+
+\textit{Concentration destroys the required rate.} Rephase each shared state so $\alpha_i=\ip{\eta}{\psi_i}\ge0$. This diagonal unitary congruence preserves every relevant permanent. With $D_\alpha=\diag(\alpha_i)$ the Gram decomposes as $G=D_\alpha A D_\alpha+E$ with $E\succeq0$ and $\tr E=\sum_i(1-\alpha_i^2)=o(n)$. Also $(I-D_\alpha)A(I-D_\alpha)$ is positive with trace $\sum_i(1-\alpha_i)^2=o(n)$. For any fixed $\delta>0$, applying $\|x+y\|^2\le(1+\delta)\|x\|^2+(1+1/\delta)\|y\|^2$ to $V D_\alpha=V+V(D_\alpha-I)$ now gives $G+TI\preceq(1+\delta)A+s_n I$ with $s_n=o(n)$, $s_n\ge0$. By order monotonicity and Eq.~\eqref{eq:load} in dimension two,
+\[
+ \limsup_n\left(\frac{\per(G+TI)}{\per A}\right)^{1/n}\le1+\delta .
+\]
+Letting $\delta$ decrease gives the contradiction in Sec.~\ref{sec:finiteproof}. This proof uses compactness only after reduction to four internal levels.
+
+\section{Data for the finite witnesses}\label{app:data}
+The ring populations for Table~\ref{tab:w} are given below. Read the left half, insert the center ring if present, then append the left half in reverse order. The integer $p$ is the number of photons at each pole.
+\begin{center}\small
+\begin{tabular}{rcccc}
+$n$ & $p$ & $\kappa$ & Left half & Center\\ \hline
+40 & 0 & $7/20$ & $4,8,8$ & ---\\
+48 & 0 & $1/2$ & $4,8,12$ & ---\\
+64 & 0 & $1/2$ & $4,10,12$ & $12$\\
+256 & 1 & $1/2$ & $8,14,18,22,26,26$ & $26$
+\end{tabular}
+\end{center}
+If $d_k$ is the coefficient of $x^{n-k}y^k$ in the spatial polynomial, then $\per A=\sum_k|d_k|^2 k!(n-k)!$. Every coefficient for these even populations is rational. To compute the upper bounds in Table~\ref{tab:w} choose $X=I/2$, optimal for these balanced frames by concavity. In the Pauli basis $B$ has eigenvalues $1,\nu,\nu,\zeta$, where $\zeta=[2p+\sum_rq_r(2s_r-1)^2]/n$ and $\nu=(1-\zeta)/2$. Indeed $\sum_i r_i=0$, and each ring has at least four equally spaced azimuths. Thus $h_j(B)\le[(1-\nu)^2(1-\zeta)]^{-1}$ for all $j$. Inserting this bound into the finite sum in Eq.~\eqref{eq:moment} gives a rational upper endpoint.
+
+For Fig.~\ref{fig:finite}(a), the ten-photon spatial Gram can be formed from unnormalized column vectors $(1,0)$, $(0,1)$, and $(1,e^{2\pi i l/6})$ with the pole multiplicities given in Sec.~\ref{sec:witness}. We evaluate their principal permanents in $\mathbb Z[e^{i\pi/3}]$ before normalizing the columns. Summing the principal permanents of order $j$ with the weights $a^j\epsilon^{n-j}$ gives both ten-photon polynomials.
+
+\begin{thebibliography}{20}
+\bibitem{seron} B. Seron, L. Novo, and N. J. Cerf, Boson bunching is not maximized by indistinguishable particles, \href{https://doi.org/10.1038/s41566-023-01213-0}{Nat. Photonics \textbf{17}, 702 (2023)}.
+\bibitem{pioge} L. Pioge, L. Novo, and N. J. Cerf, A unified framework for anomalous boson bunching, \href{https://arxiv.org/abs/2607.19499}{arXiv:2607.19499 (2026)}.
+\bibitem{geller} S. Geller and E. Knill, Measuring multiparticle indistinguishability with the generalized bunching probability, \href{https://doi.org/10.1103/1x5l-jd26}{Phys. Rev. A \textbf{113}, 042606 (2026)}.
+\bibitem{fixedrank} Anonymous, Sharp exponential rates for permanent-on-top and anomalous boson bunching at fixed rank, \href{https://doi.org/10.5281/zenodo.24550760}{Zenodo, version 0.1.0-candidate (26 November 2026)}, Corollary 6.1, unrefereed preprint.
+\bibitem{sparrow} C. Sparrow, \textit{Quantum Interference in Universal Linear Optical Devices for Quantum Computation and Simulation}, Ph.D. thesis, Imperial College London (2017), \href{https://doi.org/10.25560/67638}{doi:10.25560/67638}.
+\bibitem{annoni} E. Annoni and S. C. Wein, Incoherent behavior of partially distinguishable photons, \href{https://arxiv.org/abs/2502.05047}{arXiv:2502.05047 (2025)}, Example D.3.
+\bibitem{lieb} E. H. Lieb, Proofs of some conjectures on permanents, \href{https://doi.org/10.1512/iumj.1967.16.16008}{J. Math. Mech. \textbf{16}, 127 (1966)}.
+\bibitem{yuan} C. Yuan and P. A. Parrilo, Maximizing products of linear forms, and the permanent of positive semidefinite matrices, \href{https://doi.org/10.1007/s10107-021-01616-3}{Math. Program. \textbf{193}, 499 (2022)}.
+\bibitem{yuan2} C. Yuan and P. A. Parrilo, Semidefinite relaxations of products of nonnegative forms on the sphere, \href{https://arxiv.org/abs/2102.13220}{arXiv:2102.13220 (2021)}.
+\bibitem{majorana} M. Aulbach, D. Markham, and M. Murao, The maximally entangled symmetric state in terms of the geometric measure, \href{https://doi.org/10.1088/1367-2630/12/7/073025}{New J. Phys. \textbf{12}, 073025 (2010)}.
+\bibitem{beltran} C. Beltr\'an, U. Etayo, J. Marzo, and J. Ortega-Cerd\`a, A sequence of polynomials with optimal condition number, \href{https://doi.org/10.1090/jams/956}{J. Amer. Math. Soc. \textbf{34}, 219 (2021)}.
+\end{thebibliography}
+\end{document}
